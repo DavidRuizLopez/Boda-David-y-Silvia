@@ -49,7 +49,7 @@ No hay framework, gestor de paquetes, proceso de compilación, API ni base de da
 6. Los teléfonos de contacto se muestran sin `+34`. En escritorio son texto sin enlaces ni acciones; en móvil el número es un enlace `tel:` y debe seguir siendo seleccionable para que el dispositivo permita llamar o copiar desde su menú nativo. No añadas un botón específico para copiar.
 7. No inventes horarios, direcciones, platos, contactos, servicios ni información logística. Si faltan datos, márcalos como pendientes o consulta antes de añadirlos.
 8. Usa las fotografías personales locales de `assets/` en las secciones asignadas. Las fotos 7, 8 y 9 están reservadas; no las incorpores hasta que se solicite.
-9. Mantén la publicación sin pasos de build: GitHub Pages debe publicar explícitamente todas las páginas públicas y sus recursos, pero nunca `tools/`.
+9. Mantén la publicación sin compilación: el workflow puede copiar las páginas y recursos públicos a `_site/` para excluir `tools/`, pero no debe añadir un framework ni un paso de build.
 10. Antes de terminar cambios de código, comprueba la sintaxis de `script.js` y `tools/qr-generator.js`, y que los enlaces internos de todas las páginas apunten a destinos existentes.
 
 ## Guía viva

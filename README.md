@@ -16,10 +16,10 @@ Después visita <http://localhost:8000>.
 
 1. Crea un repositorio en GitHub y sube estos archivos a la rama `main`.
 2. En el repositorio, abre **Settings → Pages** y selecciona **GitHub Actions** como fuente.
-3. El workflow `.github/workflows/pages.yml` publicará la web al subir cambios a `main`. Sube `index.html`, `programa.html`, `menu.html`, `guia.html`, `styles.css`, `script.js` y `assets/`; excluye las herramientas internas.
+3. El workflow `.github/workflows/pages.yml` copia las páginas y recursos públicos a `_site/` (sin compilación) y los publica al subir cambios a `main`. La herramienta interna QR queda excluida.
 4. La URL aparecerá en **Settings → Pages** y en la ejecución del workflow.
 
-No hace falta configurar una carpeta `dist` ni ejecutar un proceso de build.
+No hay proceso de compilación ni carpeta `dist`; `_site/` solo es una carpeta temporal de staging creada durante el workflow para mantener fuera del sitio público las herramientas internas.
 
 ## Personalizar
 
