@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#c7dfdb" />
+    <meta name="description" content="Cóctel, banquete y recenas de la boda de David y Silvia." />
+    <title>Menú y aperitivos · David y Silvia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script defer src="script.js"></script>
+  </head>
+  <body class="detail-page">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header site-header--page">
+      <a class="wordmark couple-lockup" href="index.html#inicio" aria-label="David y Silvia, inicio">D <span class="couple-separator">&</span> S</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-principal">
+        <span class="menu-toggle-label">Menú</span>
+        <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="main-nav" id="nav-principal" aria-label="Navegación principal">
+        <a href="programa.html">Programa</a>
+        <a href="menu.html" aria-current="page">Menú</a>
+        <a href="guia.html">Guía para invitados</a>
+        <a class="nav-rsvp" href="index.html#confirmacion">Confirmación <span aria-hidden="true">></span></a>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <section class="detail-hero" aria-labelledby="page-title">
+        <img class="detail-hero-image" src="assets/foto-boda-5.jpg" alt="" aria-hidden="true" />
+        <div class="detail-hero-shade"></div>
+        <div class="detail-hero-content reveal">
+          <p class="eyebrow">Una buena mesa, mejor compañía</p>
+          <h1 class="display-heading" id="page-title">Menú y<br />picoteos</h1>
+          <a class="detail-back" href="index.html">← Volver a la invitación</a>
+        </div>
+      </section>
+
+      <div class="detail-content">
+        <section class="detail-section" aria-labelledby="cocktail-title">
+          <div class="detail-section-heading reveal">
+            <p class="eyebrow">Para empezar</p>
+            <h2 class="display-heading" id="cocktail-title">El cóctel</h2>
+            <p>Nos recibirán bebidas y cócteles durante la ceremonia. Después, disfrutaremos de aperitivos variados y de un cortador de jamón en el jardín.</p>
+          </div>
+          <div class="menu-detail-card reveal">
+            <span class="menu-detail-card__label">Bebidas y aperitivos</span>
+            <p>La selección concreta de bebidas y aperitivos está pendiente de confirmar con el recinto.</p>
+          </div>
+        </section>
+
+        <section class="detail-section" aria-labelledby="banquet-title">
+          <div class="detail-section-heading reveal">
+            <p class="eyebrow">Alrededor de la mesa</p>
+            <h2 class="display-heading" id="banquet-title">El banquete</h2>
+            <p>Compartiremos un menú completo en el salón de Finca Olivos.</p>
+          </div>
+          <div class="menu-courses">
+            <article class="menu-course reveal"><span>Primer plato</span><h3>Entrante</h3><p>Plato por confirmar.</p></article>
+            <article class="menu-course reveal"><span>Para continuar</span><h3>Sorbete</h3><p>Sabor por confirmar.</p></article>
+            <article class="menu-course reveal"><span>Plato principal</span><h3>Principal</h3><p>Plato por confirmar.</p></article>
+            <article class="menu-course reveal"><span>Algo dulce</span><h3>Postre</h3><p>Postre por confirmar.</p></article>
+          </div>
+        </section>
+
+        <section class="detail-section" aria-labelledby="party-menu-title">
+          <div class="detail-section-heading reveal">
+            <p class="eyebrow">Que no pare la fiesta</p>
+            <h2 class="display-heading" id="party-menu-title">Barra libre<br />y recenas</h2>
+            <p>Después del banquete habrá barra libre y, más tarde, recenas dulce y salada para reponer fuerzas.</p>
+          </div>
+          <div class="menu-detail-card reveal">
+            <span class="menu-detail-card__label">Recena dulce · Recena salada</span>
+            <p>Los detalles de las recenas y las bebidas se anunciarán cuando estén confirmados.</p>
+          </div>
+        </section>
+
+        <section class="detail-section" id="alergias" aria-labelledby="allergy-title">
+          <div class="detail-section-heading reveal">
+            <p class="eyebrow">Para tenerlo en cuenta</p>
+            <h2 class="display-heading" id="allergy-title">Alergias e<br />intolerancias</h2>
+            <p>Cuéntanos si tienes alguna alergia o intolerancia para que podamos consultarlo con el equipo del banquete.</p>
+          </div>
+          <form class="menu-feedback-form reveal" id="menu-feedback-form">
+            <label>
+              Tu nombre
+              <input name="name" type="text" autocomplete="name" placeholder="¿Cómo te llamas?" required />
+            </label>
+            <label>
+              ¿Qué debemos tener en cuenta?
+              <textarea name="dietaryNotes" rows="4" placeholder="Alergias, intolerancias o comentarios sobre el menú" required></textarea>
+            </label>
+            <button class="button button-dark" type="submit">Enviar comentario por WhatsApp <span aria-hidden="true">></span></button>
+            <p class="form-note" id="menu-feedback-note" aria-live="polite">Se abrirá WhatsApp con el mensaje preparado. Tendrás que enviarlo para que nos llegue; esta web no guarda respuestas.</p>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark couple-lockup couple-lockup--dark" href="index.html#inicio">D <span class="couple-separator">&</span> S</a>
+      <p>13 · 11 · 2027 <span>—</span> Complejo La Cigüeña</p>
+      <a href="index.html" class="back-to-top">Volver a la invitación ↑</a>
+    </footer>
+    <a class="floating-back-to-top" href="#contenido" aria-label="Volver arriba" title="Volver arriba">
+      <span aria-hidden="true">↑</span>
+    </a>
+  </body>
+</html>

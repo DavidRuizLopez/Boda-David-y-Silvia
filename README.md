@@ -16,7 +16,7 @@ Después visita <http://localhost:8000>.
 
 1. Crea un repositorio en GitHub y sube estos archivos a la rama `main`.
 2. En el repositorio, abre **Settings → Pages** y selecciona **GitHub Actions** como fuente.
-3. El workflow `.github/workflows/pages.yml` publicará la web al subir cambios a `main`.
+3. El workflow `.github/workflows/pages.yml` publicará la web al subir cambios a `main`. Sube `index.html`, `programa.html`, `menu.html`, `guia.html`, `styles.css`, `script.js` y `assets/`; excluye las herramientas internas.
 4. La URL aparecerá en **Settings → Pages** y en la ejecución del workflow.
 
 No hace falta configurar una carpeta `dist` ni ejecutar un proceso de build.
@@ -24,10 +24,12 @@ No hace falta configurar una carpeta `dist` ni ejecutar un proceso de build.
 ## Personalizar
 
 - **Nombres, fecha, textos y teléfonos:** `index.html`.
+- **Páginas de detalle:** `programa.html`, `menu.html` y `guia.html`.
 - **Colores, tipografía y diseño adaptable:** `styles.css` (los colores principales están al principio, en `:root`).
-- **Cuenta atrás, confirmación y QR:** `script.js`.
-- **Fotos:** cambia las URL de `images.unsplash.com` en `index.html` y `styles.css` por vuestras fotos. Las imágenes actuales son de muestra y necesitan conexión a internet.
+- **Cuenta atrás, confirmación y comentarios de menú por WhatsApp:** `script.js`.
+- **Generador QR privado para uso local:** `tools/qr-generator.html`, `tools/qr-generator.css` y `tools/qr-generator.js`. Levanta el servidor local con `python3 -m http.server 8000` y abre <http://localhost:8000/tools/qr-generator.html>. No se publica en GitHub Pages ni está enlazado desde la invitación.
+- **Imágenes:** las fotos asignadas y los iconos están dentro de `assets/` y se publican junto con la web. Las fotos 1, 2, 3, 4, 5, 6 y 10 se usan respectivamente en cabecera, bienvenida, fecha, programa, cabecera del menú, guía de invitados y contacto. Las fotos 7, 8 y 9 quedan sin usar. `icon1.png` a `icon4.png` ilustran ceremonia, cóctel, banquete y fiesta.
 
-El formulario de confirmación no almacena información en un servidor: prepara un mensaje y lo abre en WhatsApp. El QR usa QRCode.js desde CDN; al estar publicada la web, puedes pegar su URL en el generador y descargar el código en PNG.
+Los formularios de confirmación y comentarios del menú no almacenan información en un servidor: preparan mensajes y los abren en WhatsApp. En escritorio los teléfonos son texto; en móviles son enlaces `tel:` seleccionables para usar las opciones de llamada o copia del dispositivo. La herramienta QR interna usa QRCode.js desde CDN para generar un PNG localmente. Las fotos locales no dependen de un CDN.
 
-> Antes de compartir la invitación, revisad horarios, teléfonos y fecha límite de confirmación. El contenido se ha transcrito de la web de referencia; los servicios locales (alojamiento, belleza y transporte) quedan pendientes de añadir.
+> Antes de compartir la invitación, revisad horarios y teléfonos. El contenido se ha transcrito de la web de referencia; los servicios locales (alojamiento, belleza y transporte) quedan pendientes de añadir.

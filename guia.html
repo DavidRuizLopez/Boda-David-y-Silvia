@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#c7dfdb" />
+    <meta name="description" content="Información útil para los invitados de la boda de David y Silvia." />
+    <title>Guía para invitados · David y Silvia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script defer src="script.js"></script>
+  </head>
+  <body class="detail-page">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header site-header--page">
+      <a class="wordmark couple-lockup" href="index.html#inicio" aria-label="David y Silvia, inicio">D <span class="couple-separator">&</span> S</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-principal">
+        <span class="menu-toggle-label">Menú</span>
+        <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="main-nav" id="nav-principal" aria-label="Navegación principal">
+        <a href="programa.html">Programa</a>
+        <a href="menu.html">Menú</a>
+        <a href="guia.html" aria-current="page">Guía para invitados</a>
+        <a class="nav-rsvp" href="index.html#confirmacion">Confirmación <span aria-hidden="true">></span></a>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <section class="detail-hero" aria-labelledby="page-title">
+        <img class="detail-hero-image" src="assets/foto-boda-6.jpg" alt="" aria-hidden="true" />
+        <div class="detail-hero-shade"></div>
+        <div class="detail-hero-content reveal">
+          <p class="eyebrow">Queremos ponértelo fácil</p>
+          <h1 class="display-heading" id="page-title">Guía para<br />invitados</h1>
+          <a class="detail-back" href="index.html">← Volver a la invitación</a>
+        </div>
+      </section>
+
+      <div class="detail-content">
+        <div class="detail-section-heading reveal">
+          <p class="eyebrow">Información útil</p>
+          <h2 class="display-heading">Todo lo que<br />puedes necesitar</h2>
+          <p>Estamos reuniendo recomendaciones para que puedas organizar el día con tranquilidad. Publicaremos los detalles confirmados aquí.</p>
+        </div>
+
+        <section class="guest-guide-card detail-section reveal" id="alojamientos" aria-labelledby="stay-title">
+          <p class="eyebrow">Descansar cerca</p>
+          <h2 class="display-heading" id="stay-title">Alojamientos</h2>
+          <p>Estamos recopilando opciones cercanas para recomendar. Los nombres, precios y enlaces están pendientes de confirmar.</p>
+          <span class="pending-label">Información próximamente</span>
+        </section>
+
+        <section class="guest-guide-card detail-section reveal" id="belleza" aria-labelledby="beauty-title">
+          <p class="eyebrow">Prepararse para el día</p>
+          <h2 class="display-heading" id="beauty-title">Peluquería y belleza</h2>
+          <p>Añadiremos aquí centros de estética y peluquerías recomendados cuando tengamos sus datos confirmados.</p>
+          <span class="pending-label">Información próximamente</span>
+        </section>
+
+        <section class="guest-guide-card detail-section reveal" id="transporte" aria-labelledby="transport-title">
+          <p class="eyebrow">Cómo llegar y volver</p>
+          <h2 class="display-heading" id="transport-title">Transporte</h2>
+          <p>El lugar de la celebración es Complejo La Cigüeña, en Arganda del Rey. Las opciones de transporte y regreso están pendientes de confirmar.</p>
+          <a class="button button-dark" href="https://www.google.com/maps/place/Complejo+La+Cig%C3%BCe%C3%B1a,+Ctra.+Puente+de+Arganda+a+Chinch%C3%B3n,+Km+2,+Cam.+de+Pajares+y+del+Porcal,+460,+5,+28500+Arganda+del+Rey,+Madrid/@40.2922019,-3.5133929,16z/" target="_blank" rel="noreferrer">Abrir ubicación en Google Maps <span aria-hidden="true">></span></a>
+          <span class="pending-label">Opciones de transporte próximamente</span>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark couple-lockup couple-lockup--dark" href="index.html#inicio">D <span class="couple-separator">&</span> S</a>
+      <p>13 · 11 · 2027 <span>—</span> Complejo La Cigüeña</p>
+      <a href="index.html" class="back-to-top">Volver a la invitación ↑</a>
+    </footer>
+    <a class="floating-back-to-top" href="#contenido" aria-label="Volver arriba" title="Volver arriba">
+      <span aria-hidden="true">↑</span>
+    </a>
+  </body>
+</html>

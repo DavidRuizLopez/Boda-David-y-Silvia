@@ -8,6 +8,7 @@ function startCountdown() {
     seconds: document.querySelector('[data-count="seconds"]'),
   };
   const note = document.getElementById("countdown-note");
+  if (!Object.values(values).every(Boolean) || !note) return;
 
   function update() {
     const remaining = Math.max(0, weddingDate.getTime() - Date.now());
@@ -81,76 +82,26 @@ function setupRsvpForm() {
   });
 }
 
-function setupQrGenerator() {
-  const form = document.getElementById("qr-form");
-  const input = document.getElementById("qr-url");
-  const output = document.getElementById("qr-output");
-  const download = document.getElementById("qr-download");
-  const message = document.getElementById("qr-message");
-  if (!form || !input || !output || !download || !message) return;
-
-  let generated = false;
-
-  function createQr(value) {
-    let url;
-    try {
-      url = new URL(value);
-    } catch {
-      message.textContent = "Escribe una dirección web completa, por ejemplo https://tu-dominio.com.";
-      input.focus();
-      return;
-    }
-
-    if (!['http:', 'https:'].includes(url.protocol)) {
-      message.textContent = "El enlace debe empezar por http:// o https://.";
-      input.focus();
-      return;
-    }
-
-    if (typeof window.QRCode !== "function") {
-      message.textContent = "No se ha podido cargar la librería de QR. Comprueba tu conexión y vuelve a intentarlo.";
-      return;
-    }
-
-    output.replaceChildren();
-    new window.QRCode(output, {
-      text: url.href,
-      width: 220,
-      height: 220,
-      colorDark: "#123d47",
-      colorLight: "#ffffff",
-      correctLevel: window.QRCode.CorrectLevel.H,
-    });
-    message.textContent = "¡Listo! Escanea el código para abrir la invitación.";
-    download.disabled = false;
-    generated = true;
-  }
+function setupMenuFeedbackForm() {
+  const form = document.getElementById("menu-feedback-form");
+  const note = document.getElementById("menu-feedback-note");
+  if (!form || !note) return;
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    createQr(input.value.trim());
+    const data = new FormData(form);
+    const name = String(data.get("name") || "").trim();
+    const dietaryNotes = String(data.get("dietaryNotes") || "").trim();
+    const message = [
+      "¡Hola, David! Te escribo por el menú de la boda de David y Silvia.",
+      "",
+      `Soy ${name}.`,
+      `Quería comentarte: ${dietaryNotes}`,
+    ].join("\n");
+
+    window.open(`https://wa.me/34617546178?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    note.textContent = "Hemos preparado el mensaje en WhatsApp. Recuerda enviarlo para que podamos tenerlo en cuenta.";
   });
-
-  download.addEventListener("click", () => {
-    if (!generated) return;
-    const canvas = output.querySelector("canvas");
-    const image = output.querySelector("img");
-    const dataUrl = canvas?.toDataURL("image/png") || image?.src;
-    if (!dataUrl) {
-      message.textContent = "No se ha podido preparar la imagen. Prueba a crear el código de nuevo.";
-      return;
-    }
-
-    const link = document.createElement("a");
-    link.href = dataUrl;
-    link.download = "invitacion-david-y-silvia-qr.png";
-    link.click();
-  });
-
-  if (/^https?:$/.test(window.location.protocol)) {
-    input.value = window.location.href.split(/[?#]/, 1)[0];
-    createQr(input.value);
-  }
 }
 
 function setupRevealAnimations() {
@@ -175,8 +126,27 @@ function setupRevealAnimations() {
   elements.forEach((element) => observer.observe(element));
 }
 
+function setupFloatingBackToTop() {
+  const button = document.querySelector(".floating-back-to-top");
+  const footer = document.querySelector(".site-footer");
+  if (!button) return;
+
+  const updateVisibility = () => {
+    const footerBounds = footer?.getBoundingClientRect();
+    const footerIsVisible = footerBounds
+      && footerBounds.top < window.innerHeight
+      && footerBounds.bottom > 0;
+
+    button.classList.toggle("is-visible", window.scrollY > 120 && !footerIsVisible);
+  };
+
+  updateVisibility();
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+}
+
 startCountdown();
 setupNavigation();
 setupRsvpForm();
-setupQrGenerator();
+setupMenuFeedbackForm();
 setupRevealAnimations();
+setupFloatingBackToTop();

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Herramienta interna · Generador QR</title>
+    <link rel="stylesheet" href="qr-generator.css" />
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script defer src="qr-generator.js"></script>
+  </head>
+  <body>
+    <main class="qr-tool">
+      <p class="qr-tool__eyebrow">Herramienta interna</p>
+      <h1>Generador de <span>código QR</span></h1>
+      <p class="qr-tool__intro">
+        Crea y descarga el QR de la invitación. Esta herramienta es para David y Silvia y no se
+        incluye en la web pública para invitados.
+      </p>
+
+      <form id="qr-form" class="qr-form">
+        <label for="qr-url">Dirección de la invitación</label>
+        <div class="qr-form__row">
+          <input
+            id="qr-url"
+            name="url"
+            type="url"
+            value="https://davidruizlopez.github.io/Boda-David-y-Silvia/"
+            autocomplete="url"
+            required
+          />
+          <button type="submit">Crear QR</button>
+        </div>
+      </form>
+
+      <p class="qr-tool__message" id="qr-message" aria-live="polite">
+        El código se genera en tu navegador; el enlace no se envía a ningún servidor.
+      </p>
+
+      <div class="qr-tool__result">
+        <div id="qr-output" class="qr-tool__canvas" aria-label="Código QR generado"></div>
+        <button class="qr-tool__download" id="qr-download" type="button" disabled>
+          Descargar PNG
+        </button>
+      </div>
+    </main>
+  </body>
+</html>
