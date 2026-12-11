@@ -1,0 +1,60 @@
+<!-- En EmailJS, configura «To Email» como {{user_email}}. Las secciones condicionales usan variables booleanas enviadas desde script.js. -->
+<div style="margin:0;padding:32px 12px;background-color:#f7f5ee;font-family:Arial,Helvetica,sans-serif;color:#213d3e;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;border-collapse:collapse;background-color:#fffefa;border:1px solid #d7e3df;">
+    <tr>
+      <td align="center" style="padding:30px 24px;background-color:#123d47;color:#ffffff;">
+        <div style="font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1;letter-spacing:2px;">D <span style="color:#c7dfdb;font-style:italic;">&amp;</span> S</div>
+        <div style="margin-top:12px;color:#c7dfdb;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">Respuesta recibida</div>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:34px 30px 18px;">
+        <div style="color:#185061;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">13 de noviembre de 2027</div>
+        <h1 style="margin:12px 0 10px;color:#185061;font-family:Georgia,'Times New Roman',serif;font-size:32px;font-weight:normal;line-height:1.1;">¡Gracias por responder, {{guest_name}}!</h1>
+        <p style="margin:0;color:#526c68;font-size:15px;line-height:1.7;">Hemos recibido correctamente tu respuesta al formulario.</p>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:8px 30px 30px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;">
+          <tr>
+            <td style="width:38%;padding:13px 10px;border-top:1px solid #d7e3df;color:#185061;font-size:12px;font-weight:bold;text-transform:uppercase;">Asistencia</td>
+            <td style="padding:13px 10px;border-top:1px solid #d7e3df;color:#213d3e;font-size:14px;">{{attendance}}</td>
+          </tr>
+          {{#has_menu_details}}
+          <tr>
+            <td style="padding:13px 10px;border-top:1px solid #d7e3df;color:#185061;font-size:12px;font-weight:bold;text-transform:uppercase;">Primer plato</td>
+            <td style="padding:13px 10px;border-top:1px solid #d7e3df;color:#213d3e;font-size:14px;">{{first_course}}</td>
+          </tr>
+          <tr>
+            <td style="padding:13px 10px;border-top:1px solid #d7e3df;color:#185061;font-size:12px;font-weight:bold;text-transform:uppercase;">Menú infantil</td>
+            <td style="padding:13px 10px;border-top:1px solid #d7e3df;color:#213d3e;font-size:14px;">{{child_menu}}</td>
+          </tr>
+          {{#has_child_menu_count}}
+          <tr>
+            <td style="padding:13px 10px;border-top:1px solid #d7e3df;color:#185061;font-size:12px;font-weight:bold;text-transform:uppercase;">Cantidad infantil</td>
+            <td style="padding:13px 10px;border-top:1px solid #d7e3df;color:#213d3e;font-size:14px;">{{child_menu_count}}</td>
+          </tr>
+          {{/has_child_menu_count}}
+          {{#has_dietary_notes}}
+          <tr>
+            <td style="padding:13px 10px;border-top:1px solid #d7e3df;border-bottom:1px solid #d7e3df;color:#185061;font-size:12px;font-weight:bold;text-transform:uppercase;">Alergias y menú especial</td>
+            <td style="padding:13px 10px;border-top:1px solid #d7e3df;border-bottom:1px solid #d7e3df;color:#213d3e;font-size:14px;line-height:1.6;">{{dietary_notes}}</td>
+          </tr>
+          {{/has_dietary_notes}}
+          {{/has_menu_details}}
+          {{#has_guest_comments}}
+          <tr>
+            <td style="padding:13px 10px;border-top:1px solid #d7e3df;border-bottom:1px solid #d7e3df;color:#185061;font-size:12px;font-weight:bold;text-transform:uppercase;">Comentarios</td>
+            <td style="padding:13px 10px;border-top:1px solid #d7e3df;border-bottom:1px solid #d7e3df;color:#213d3e;font-size:14px;line-height:1.6;">{{guest_comments}}</td>
+          </tr>
+          {{/has_guest_comments}}
+        </table>
+        <p style="margin:28px 0 0;color:#185061;font-family:Georgia,'Times New Roman',serif;font-size:20px;font-style:italic;text-align:center;">Con cariño, David y Silvia</p>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" style="padding:14px;background-color:#c7dfdb;color:#123d47;font-size:11px;letter-spacing:1px;">COMPLEJO LA CIGÜEÑA · ARGANDA DEL REY</td>
+    </tr>
+  </table>
+</div>

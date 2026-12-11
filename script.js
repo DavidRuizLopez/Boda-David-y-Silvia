@@ -1,4 +1,50 @@
 const weddingDate = new Date("2027-11-13T13:00:00+01:00");
+const emailServiceId = "service_df0q03d";
+const emailTemplateId = "template_imez8f2";
+const emailAutoReplyTemplateId = "template_ncyisa8";
+const emailPublicKey = "o4FZuQ5OUmxJiqJAS";
+const rsvpSessionKey = "david-silvia-rsvp";
+let emailJsInitialized = false;
+
+function sendWeddingEmail(templateId, templateParams, rateLimitId) {
+  if (!window.emailjs) {
+    return Promise.reject(new Error("EmailJS no está disponible. Comprueba tu conexión e inténtalo de nuevo."));
+  }
+
+  if (!emailJsInitialized) {
+    window.emailjs.init({
+      publicKey: emailPublicKey,
+      blockHeadless: true,
+      limitRate: { id: "david-silvia-wedding", throttle: 10000 },
+    });
+    emailJsInitialized = true;
+  }
+
+  return window.emailjs.send(emailServiceId, templateId, templateParams, {
+    limitRate: { id: rateLimitId, throttle: 10000 },
+  });
+}
+
+async function sendWeddingEmails(templateParams) {
+  await sendWeddingEmail(emailTemplateId, templateParams, "wedding-notification");
+  await new Promise((resolve) => window.setTimeout(resolve, 1100));
+
+  try {
+    await sendWeddingEmail(emailAutoReplyTemplateId, templateParams, "wedding-autoreply");
+  } catch (error) {
+    const partialDeliveryError = new Error("La notificación para Silvia se envió, pero falló la copia para el invitado.");
+    partialDeliveryError.notificationSent = true;
+    throw partialDeliveryError;
+  }
+}
+
+function readRsvpSession() {
+  try {
+    return JSON.parse(window.sessionStorage.getItem(rsvpSessionKey) || "null");
+  } catch {
+    return null;
+  }
+}
 
 function startCountdown() {
   const values = {
@@ -57,28 +103,87 @@ function setupNavigation() {
 function setupRsvpForm() {
   const form = document.getElementById("rsvp-form");
   const note = document.getElementById("form-note");
-  if (!form) return;
+  const submitButton = document.getElementById("rsvp-submit-button");
+  const submitLabel = form?.querySelector(".rsvp-submit-label");
+  const attendanceOptions = [...(form?.querySelectorAll('input[name="attendance"]') || [])];
+  if (!form || !note || !submitButton) return;
 
-  form.addEventListener("submit", (event) => {
+  function updateSubmitLabel() {
+    const attendance = attendanceOptions.find((option) => option.checked)?.value || "";
+    submitButton.disabled = !attendance;
+    if (submitLabel) {
+      submitLabel.textContent = attendance.startsWith("Sí")
+        ? "Continuar"
+        : attendance
+          ? "Enviar confirmación"
+          : "Elige una opción";
+    }
+  }
+
+  attendanceOptions.forEach((option) => option.addEventListener("change", updateSubmitLabel));
+  updateSubmitLabel();
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = new FormData(form);
     const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
     const attendance = String(data.get("attendance") || "");
-    const extra = String(data.get("notes") || "").trim();
+    const guestComments = String(data.get("notes") || "").trim();
 
-    const message = [
-      "¡Hola, David y Silvia!",
-      "",
-      `Soy ${name}. ${attendance}.`,
-      extra ? `Os cuento también: ${extra}` : "",
-      "¡Un abrazo!",
-    ]
-      .filter(Boolean)
-      .join("\n");
+    if (attendance.startsWith("Sí")) {
+      try {
+        window.sessionStorage.setItem(
+          rsvpSessionKey,
+          JSON.stringify({ name, email, attendance: "Sí, asistiré", guestComments }),
+        );
+        window.location.href = "menu.html#eleccion-menu";
+      } catch {
+        note.textContent = "No se pudo continuar al formulario del menú. Vuelve a intentarlo.";
+      }
+      return;
+    }
 
-    const whatsappUrl = `https://wa.me/34617546178?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-    note.textContent = "Hemos preparado tu mensaje en WhatsApp. ¡Gracias por responder!";
+    try {
+      window.sessionStorage.removeItem(rsvpSessionKey);
+    } catch {
+      // A confirmation for a guest who cannot attend does not depend on browser storage.
+    }
+
+    submitButton.disabled = true;
+    if (submitLabel) submitLabel.textContent = "Enviando…";
+    note.textContent = "Enviando la confirmación a Silvia y una copia a tu correo…";
+    let partialDelivery = false;
+
+    try {
+      await sendWeddingEmails({
+        guest_name: name,
+        user_email: email,
+        attendance,
+        guest_comments: guestComments || "Sin comentarios adicionales.",
+        first_course: "No aplica",
+        child_menu: "No aplica",
+        child_menu_count: "No aplica",
+        dietary_notes: "No aplica",
+        has_menu_details: false,
+        has_child_menu_count: false,
+        has_dietary_notes: false,
+        has_guest_comments: Boolean(guestComments),
+      });
+      note.textContent = "¡Gracias! Tu confirmación se ha enviado a Silvia y una copia a tu correo.";
+      form.reset();
+    } catch (error) {
+      partialDelivery = Boolean(error.notificationSent);
+      note.textContent = partialDelivery
+        ? "Silvia ha recibido tu confirmación, pero no pudimos enviar la copia a tu correo."
+        : "No se pudo enviar el correo. Comprueba tu conexión e inténtalo de nuevo.";
+    } finally {
+      if (partialDelivery) {
+        submitButton.disabled = true;
+      } else {
+        updateSubmitLabel();
+      }
+    }
   });
 }
 
@@ -86,6 +191,12 @@ function setupMenuFeedbackForm() {
   const form = document.getElementById("menu-feedback-form");
   const note = document.getElementById("menu-feedback-note");
   if (!form || !note) return;
+
+  const storedRsvp = readRsvpSession();
+  const nameInput = form.querySelector('[name="name"]');
+  const emailInput = form.querySelector('[name="email"]');
+  if (storedRsvp?.name && nameInput) nameInput.value = storedRsvp.name;
+  if (storedRsvp?.email && emailInput) emailInput.value = storedRsvp.email;
 
   const childMenuOptions = [...form.querySelectorAll('input[name="childMenu"]')];
   const childQuantity = document.getElementById("child-menu-quantity");
@@ -103,31 +214,69 @@ function setupMenuFeedbackForm() {
   childMenuOptions.forEach((option) => option.addEventListener("change", updateChildMenuQuantity));
   updateChildMenuQuantity();
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = new FormData(form);
     const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
     const firstCourse = String(data.get("firstCourse") || "");
     const dietaryNotes = String(data.get("dietaryNotes") || "").trim();
     const childMenu = String(data.get("childMenu") || "No");
     const childCountValue = Number(data.get("childMenuCount") || 0);
-    const childMenuMessage = childMenu === "Sí"
-      ? `Necesito menú infantil para ${childCountValue} ${childCountValue === 1 ? "niño" : "niños"} menores de 12 años.`
-      : "No necesito menú infantil.";
-    const message = [
-      "¡Hola, David! Te escribo por el menú de la boda de David y Silvia.",
-      "",
-      `Soy ${name}.`,
-      `Para el primer plato, prefiero ${firstCourse.toLowerCase()}.`,
-      childMenuMessage,
-      dietaryNotes
-        ? `Alergias o intolerancias: ${dietaryNotes}`
-        : "No tengo alergias o intolerancias que indicar.",
-    ].join("\n");
+    const rsvp = readRsvpSession();
+    const guestComments = rsvp?.guestComments || "";
+    const submitButton = document.getElementById("menu-submit-button");
+    if (submitButton) submitButton.disabled = true;
+    note.textContent = "Enviando tu respuesta a Silvia y una copia a tu correo…";
+    let partialDelivery = false;
 
-    window.open(`https://wa.me/34617546178?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-    note.textContent = "Hemos preparado el mensaje en WhatsApp. Recuerda enviarlo para que podamos tenerlo en cuenta.";
+    try {
+      await sendWeddingEmails({
+        guest_name: name,
+        user_email: email,
+        attendance: rsvp?.attendance || "Sí, asistiré",
+        guest_comments: guestComments || "Sin comentarios adicionales.",
+        first_course: firstCourse,
+        child_menu: childMenu,
+        child_menu_count: childMenu === "Sí" ? String(childCountValue) : "No aplica",
+        dietary_notes: dietaryNotes || "No indicadas.",
+        has_menu_details: true,
+        has_child_menu_count: childMenu === "Sí",
+        has_dietary_notes: Boolean(dietaryNotes),
+        has_guest_comments: Boolean(guestComments.trim()),
+      });
+      try {
+        window.sessionStorage.removeItem(rsvpSessionKey);
+      } catch {
+        // Clearing the temporary RSVP state is best-effort only.
+      }
+      note.textContent = "¡Gracias! Hemos enviado toda tu respuesta a Silvia y una copia a tu correo.";
+    } catch (error) {
+      partialDelivery = Boolean(error.notificationSent);
+      note.textContent = partialDelivery
+        ? "Silvia ha recibido tu respuesta, pero no pudimos enviar la copia a tu correo."
+        : "No se pudo enviar el correo. Comprueba tu conexión e inténtalo de nuevo.";
+      if (submitButton && !partialDelivery) submitButton.disabled = false;
+    }
   });
+}
+
+function setupExclusiveMenuAccordions() {
+  const accordions = document.querySelectorAll(".menu-accordion");
+  if (!accordions.length) return;
+
+  accordions.forEach((accordion) => {
+    const summary = accordion.querySelector(":scope > summary");
+    if (!summary) return;
+
+    summary.addEventListener("click", () => {
+      if (accordion.open) return;
+      accordions.forEach((other) => {
+        if (other !== accordion) other.open = false;
+      });
+    });
+  });
+
 }
 
 function setupRevealAnimations() {
@@ -203,6 +352,7 @@ startCountdown();
 setupNavigation();
 setupRsvpForm();
 setupMenuFeedbackForm();
+setupExclusiveMenuAccordions();
 setupRevealAnimations();
 setupFloatingBackToTop();
 setupVenuePlanInteractions();

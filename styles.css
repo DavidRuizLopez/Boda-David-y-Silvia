@@ -913,6 +913,7 @@ textarea:focus-visible {
 }
 
 .rsvp-form input[type="text"],
+.rsvp-form input[type="email"],
 .rsvp-form textarea {
   display: block;
   width: 100%;
@@ -1809,6 +1810,7 @@ textarea:focus-visible {
 }
 
 .menu-feedback-form input[type="text"],
+.menu-feedback-form input[type="email"],
 .menu-feedback-form input[type="number"],
 .menu-feedback-form textarea {
   display: block;
@@ -1929,6 +1931,247 @@ textarea:focus-visible {
 }
 
 .guest-guide-card .button + .pending-label {
+  display: block;
+}
+
+.guide-accordions {
+  width: min(980px, 100%);
+  margin: 0 auto;
+}
+
+.guide-accordion {
+  scroll-margin-top: 1rem;
+  border: 1px solid var(--line);
+  margin-bottom: 0.75rem;
+  background: var(--paper);
+}
+
+.guide-accordion[open] .guide-accordion-summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-accordion-summary {
+  min-height: 4.5rem !important;
+  padding: 0.95rem 1.1rem !important;
+}
+
+.guide-accordion-summary > .guide-summary-copy {
+  display: flex;
+  width: auto;
+  height: auto;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.25rem;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: normal;
+  place-items: initial;
+  transition: none;
+}
+
+.menu-accordion[open] .guide-accordion-summary > .guide-summary-copy {
+  transform: none;
+}
+
+.guide-summary-title {
+  display: block;
+  color: var(--teal-dark);
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.guide-summary-description {
+  display: block;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+.guide-accordion-content {
+  display: grid;
+  gap: 1rem;
+  padding: 0.5rem 1rem 1.25rem;
+}
+
+.guide-featured-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.guide-featured-card > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+}
+
+.guide-featured-card .guide-service-card {
+  border: 0;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  background: transparent;
+}
+
+.guide-hotel-section {
+  border-top: 1px solid var(--line);
+  padding-top: 1.2rem;
+}
+
+.guide-subheading {
+  margin-bottom: 0.8rem;
+}
+
+.guide-subheading .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.guide-subheading h3 {
+  margin: 0;
+  color: var(--teal-dark);
+  font-family: var(--serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+}
+
+.guide-hotel-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.guide-hotel-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.guide-hotel-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.guide-hotel-card__content {
+  padding: 1rem;
+}
+
+.guide-hotel-card h3 {
+  margin: 0;
+  color: var(--teal-dark);
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.guide-hotel-card p {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.guide-hotel-card .text-link {
+  margin-top: 0.55rem;
+}
+
+.guide-hotel-section > .guide-important-note {
+  margin-top: 0.85rem;
+}
+
+.guide-accordion-content > .guide-hotel-section {
+  border-top: 1px solid var(--line);
+  padding-top: 1.2rem;
+}
+
+.guide-pending-card .pending-label {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: var(--teal);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.guide-pending-card .button {
+  margin-top: 1rem;
+}
+
+.guide-service-card,
+.guide-pending-card {
+  border: 1px solid var(--line);
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--paper);
+}
+
+.guide-service-card > .eyebrow {
+  margin-bottom: 0.4rem;
+}
+
+.guide-service-card h3,
+.guide-service-card h4,
+.guide-subheading h3 {
+  margin: 0;
+  color: var(--teal-dark);
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.guide-service-card p,
+.guide-pending-card p {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.guide-service-card .button {
+  margin-top: 0.85rem;
+}
+
+.guide-service-card .text-link {
+  margin-top: 0.65rem;
+}
+
+.guide-important-note {
+  border-left: 3px solid var(--teal);
+  padding: 0.8rem 1rem;
+  background: rgba(199, 223, 219, 0.36);
+  color: var(--teal-dark) !important;
+}
+
+.guide-pending-card .pending-label {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: var(--teal);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.guide-pending-card .button + .pending-label {
   display: block;
 }
 
@@ -2201,6 +2444,36 @@ textarea:focus-visible {
   .venue-plan-legend {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.35rem 0.6rem;
+  }
+
+  .guide-accordion-summary {
+    min-height: 4rem !important;
+    padding: 0.8rem 0.75rem !important;
+  }
+
+  .guide-summary-title {
+    font-size: 1.35rem;
+  }
+
+  .guide-summary-description {
+    font-size: 0.78rem;
+  }
+
+  .guide-featured-card {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-featured-card > img {
+    height: 210px;
+    min-height: 0;
+  }
+
+  .guide-hotel-list {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-hotel-card > img {
+    max-height: 220px;
   }
 
   .venue-plan-legend-item {

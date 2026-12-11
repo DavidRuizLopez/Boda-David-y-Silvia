@@ -41,32 +41,82 @@
       </section>
 
       <div class="detail-content">
-        <div class="detail-section-heading reveal">
-          <p class="eyebrow">Información útil</p>
-          <h2 class="display-heading">Todo lo que<br />puedes necesitar</h2>
-          <p>Estamos reuniendo recomendaciones para que puedas organizar el día con tranquilidad. Publicaremos los detalles confirmados aquí.</p>
-        </div>
-
-        <section class="guest-guide-card detail-section reveal" id="alojamientos" aria-labelledby="stay-title">
-          <p class="eyebrow">Descansar cerca</p>
-          <h2 class="display-heading" id="stay-title">Alojamientos</h2>
-          <p>Estamos recopilando opciones cercanas para recomendar. Los nombres, precios y enlaces están pendientes de confirmar.</p>
-          <span class="pending-label">Información próximamente</span>
+        <section class="detail-section" aria-labelledby="guide-intro-title">
+          <div class="detail-section-heading reveal">
+            <p class="eyebrow">Información útil</p>
+            <h2 class="display-heading" id="guide-intro-title">Todo lo que<br />puedes necesitar</h2>
+            <p>Estamos reuniendo recomendaciones para que puedas organizar el día con tranquilidad. Abre cada apartado para consultar los detalles.</p>
+          </div>
         </section>
 
-        <section class="guest-guide-card detail-section reveal" id="belleza" aria-labelledby="beauty-title">
-          <p class="eyebrow">Prepararse para el día</p>
-          <h2 class="display-heading" id="beauty-title">Peluquería y belleza</h2>
-          <p>Añadiremos aquí centros de estética y peluquerías recomendados cuando tengamos sus datos confirmados.</p>
-          <span class="pending-label">Información próximamente</span>
-        </section>
+        <section class="detail-section" aria-label="Guía práctica para invitados">
+          <div class="guide-accordions">
+            <details class="menu-accordion guide-accordion" id="alojamientos">
+              <summary class="guide-accordion-summary">
+                <span class="guide-summary-copy"><span class="guide-summary-title">Alojamientos</span><span class="guide-summary-description">Bungalows en el recinto y hoteles cercanos.</span></span>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <div class="guide-accordion-content">
+                <article class="guide-featured-card">
+                  <img src="assets/bungalow1.jpeg" alt="Bungalow de madera en Complejo La Cigüeña" loading="lazy" />
+                  <div class="guide-service-card">
+                    <p class="eyebrow">Dentro del recinto</p>
+                    <h3>Bungalows Complejo La Cigüeña</h3>
+                    <p>Opción de alojamiento en el propio complejo. Hay 8 bungalows bloqueados para los invitados.</p>
+                    <a class="button button-dark" href="https://www.complejolaciguena.com/bungalows-madrid/" target="_blank" rel="noreferrer">Ver bungalows <span aria-hidden="true">></span></a>
+                    <p class="guide-important-note"><strong>Importante:</strong> Tenemos 8 bungalows bloqueados. Si tenéis claro que vais a coger alguno, llamad directamente para reservar indicando que vais como invitados de la boda de David y Silvia para que os apliquen el descuento que tenemos con ellos. Avisadnos a nosotros también para saber cuántos bungalows nos van quedando.</p>
+                  </div>
+                </article>
 
-        <section class="guest-guide-card detail-section reveal" id="transporte" aria-labelledby="transport-title">
-          <p class="eyebrow">Cómo llegar y volver</p>
-          <h2 class="display-heading" id="transport-title">Transporte</h2>
-          <p>El lugar de la celebración es Complejo La Cigüeña, en Arganda del Rey. Las opciones de transporte y regreso están pendientes de confirmar.</p>
-          <a class="button button-dark" href="https://www.google.com/maps/place/Complejo+La+Cig%C3%BCe%C3%B1a,+Ctra.+Puente+de+Arganda+a+Chinch%C3%B3n,+Km+2,+Cam.+de+Pajares+y+del+Porcal,+460,+5,+28500+Arganda+del+Rey,+Madrid/@40.2922019,-3.5133929,16z/" target="_blank" rel="noreferrer">Abrir ubicación en Google Maps <span aria-hidden="true">></span></a>
-          <span class="pending-label">Opciones de transporte próximamente</span>
+                <div class="guide-hotel-section">
+                  <div class="guide-subheading">
+                    <p class="eyebrow">Otras opciones</p>
+                    <h3>Hoteles</h3>
+                  </div>
+                  <div class="guide-hotel-list">
+                    <article class="guide-hotel-card">
+                      <img src="assets/serco1.jpg" alt="Hotel Sercotel AB Arganda" loading="lazy" />
+                      <div class="guide-hotel-card__content"><h3>Sercotel AB Arganda</h3><p>Hotel en Arganda del Rey. Consulta en su web la ubicación, disponibilidad y condiciones.</p><a class="text-link" href="https://www.sercotelhoteles.com/es/hotel-ab-arganda" target="_blank" rel="noreferrer">Ver hotel <span aria-hidden="true">></span></a></div>
+                    </article>
+                    <article class="guide-hotel-card">
+                      <img src="assets/bb-arganda.jpg" alt="Hotel B&amp;B Arganda" loading="lazy" />
+                      <div class="guide-hotel-card__content"><h3>B&amp;B Arganda</h3><p>Opción de hotel en Arganda del Rey. Consulta en su web la ubicación, disponibilidad y condiciones.</p><a class="text-link" href="https://www.hotel-bb.com/es/hotel/madrid-arganda" target="_blank" rel="noreferrer">Ver hotel <span aria-hidden="true">></span></a></div>
+                    </article>
+                    <article class="guide-hotel-card">
+                      <img src="assets/serco2.webp" alt="Hotel Sercotel AB Rivas" loading="lazy" />
+                      <div class="guide-hotel-card__content"><h3>Sercotel AB Rivas</h3><p>Hotel en Rivas. Consulta en su web la ubicación, disponibilidad y condiciones.</p><a class="text-link" href="https://www.sercotelhoteles.com/es/hotel-ab-rivas" target="_blank" rel="noreferrer">Ver hotel <span aria-hidden="true">></span></a></div>
+                    </article>
+                    <article class="guide-hotel-card">
+                      <img src="assets/holidayinn1.avif" alt="Hotel Holiday Inn Madrid-Rivas" loading="lazy" />
+                      <div class="guide-hotel-card__content"><h3>Holiday Inn Madrid-Rivas</h3><p>Hotel en Rivas. Consulta en su web la ubicación, disponibilidad y condiciones.</p><a class="text-link" href="https://www.ihg.com/holidayinnexpress/hotels/us/en/madrid/tojrv/hoteldetail" target="_blank" rel="noreferrer">Ver hotel <span aria-hidden="true">></span></a></div>
+                    </article>
+                  </div>
+                  <p class="guide-important-note"><strong>Importante:</strong> Los hoteles aún no tienen las tarifas actualizadas para noviembre de 2027, por eso algunos aparecen sin disponibilidad y otros con precios desorbitados. Tendréis que esperar un poco.</p>
+                </div>
+              </div>
+            </details>
+
+            <details class="menu-accordion guide-accordion" id="belleza">
+              <summary class="guide-accordion-summary"><span class="guide-summary-copy"><span class="guide-summary-title">Peluquería y belleza</span><span class="guide-summary-description">Centros recomendados para prepararte.</span></span><span aria-hidden="true">+</span></summary>
+              <div class="guide-accordion-content">
+                <div class="guide-pending-card">
+                  <p>Añadiremos aquí centros de estética y peluquerías recomendados cuando tengamos sus datos confirmados.</p>
+                  <span class="pending-label">Información próximamente</span>
+                </div>
+              </div>
+            </details>
+
+            <details class="menu-accordion guide-accordion" id="transporte">
+              <summary class="guide-accordion-summary"><span class="guide-summary-copy"><span class="guide-summary-title">Transporte</span><span class="guide-summary-description">Indicaciones para llegar y volver.</span></span><span aria-hidden="true">+</span></summary>
+              <div class="guide-accordion-content">
+                <div class="guide-pending-card">
+                  <p>El lugar de la celebración es Complejo La Cigüeña, en Arganda del Rey. Añadiremos aquí las opciones para llegar y volver cuando estén confirmadas.</p>
+                  <a class="button button-dark" href="https://www.google.com/maps/place/Complejo+La+Cig%C3%BCe%C3%B1a,+Ctra.+Puente+de+Arganda+a+Chinch%C3%B3n,+Km+2,+Cam.+de+Pajares+y+del+Porcal,+460,+5,+28500+Arganda+del+Rey,+Madrid/@40.2922019,-3.5133929,16z/" target="_blank" rel="noreferrer">Abrir ubicación en Google Maps <span aria-hidden="true">></span></a>
+                  <span class="pending-label">Opciones de transporte próximamente</span>
+                </div>
+              </div>
+            </details>
+          </div>
         </section>
       </div>
     </main>

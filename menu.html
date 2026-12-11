@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <script>document.documentElement.classList.add("js");</script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
     <script defer src="script.js"></script>
   </head>
   <body class="detail-page">
@@ -34,7 +35,7 @@
         <img class="detail-hero-image" src="assets/foto-boda-5.jpg" alt="" aria-hidden="true" />
         <div class="detail-hero-shade"></div>
         <div class="detail-hero-content reveal">
-          <p class="eyebrow">Una buena mesa, mejor compañía</p>
+          <p class="eyebrow">Una buena mesa y la mejor compañía</p>
           <h1 class="display-heading" id="page-title">Menú y<br />picoteos</h1>
           <a class="detail-back" href="index.html">← Volver a la invitación</a>
         </div>
@@ -186,6 +187,10 @@
               Tu nombre
               <input name="name" type="text" autocomplete="name" placeholder="¿Cómo te llamas?" required />
             </label>
+            <label>
+              Tu correo electrónico
+              <input name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" required />
+            </label>
             <fieldset class="menu-meal-choice">
               <legend>¿Qué prefieres para el primer plato?</legend>
               <label><input type="radio" name="firstCourse" value="Carne" required /> Carne</label>
@@ -204,8 +209,8 @@
               <label for="child-menu-count">¿Cuántos menús infantiles necesitas?</label>
               <input id="child-menu-count" name="childMenuCount" type="number" min="1" step="1" value="1" disabled />
             </div>
-            <button class="button button-dark" type="submit">Enviar elección por WhatsApp <span aria-hidden="true">></span></button>
-            <p class="form-note" id="menu-feedback-note" aria-live="polite">La elección del plato se enviará aunque dejes en blanco los comentarios adicionales. WhatsApp se abrirá con el mensaje preparado; tendrás que enviarlo para que nos llegue.</p>
+            <button class="button button-dark" type="submit" id="menu-submit-button">Enviar respuesta por correo <span aria-hidden="true">></span></button>
+            <p class="form-note" id="menu-feedback-note" aria-live="polite">Enviaremos tu respuesta a Silvia y una copia a tu correo.</p>
           </form>
         </section>
       </div>

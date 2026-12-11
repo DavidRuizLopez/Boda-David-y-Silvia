@@ -25,6 +25,7 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
     <script defer src="script.js"></script>
   </head>
   <body>
@@ -68,8 +69,8 @@
         <p class="eyebrow reveal">Querida familia y amigos</p>
         <h2 class="display-heading reveal">Hay momentos que<br />se recuerdan siempre,<br />y nos encantaría<br />compartir este con vosotros.</h2>
         <p class="welcome-copy reveal">
-          Después de tanto tiempo viviendo aventuras y experiencias juntos, al fin hemos decidido
-          dar el salto y recorrer el camino de toda una vida de la mano. Estamos deseando celebrar
+          Después de tanto tiempo viviendo aventuras y experiencias de la mano, al fin hemos decidido
+          dar el salto y recorrer este camino de toda una vida juntos. Estamos deseando celebrar
           este día y llenarlo de momentos increíbles junto a todos vosotros.
         </p>
         <p class="welcome-signature reveal">Que sí, que sí… <span>¡nos casamos!</span></p>
@@ -188,6 +189,10 @@
               Tu nombre
               <input name="name" type="text" autocomplete="name" placeholder="¿Cómo te llamas?" required />
             </label>
+            <label>
+              Tu correo electrónico
+              <input name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" required />
+            </label>
             <fieldset>
               <legend>¿Podrás venir?</legend>
               <label class="radio-option"><input type="radio" name="attendance" value="Sí, allí estaré" required /><span>Sí, allí estaré</span></label>
@@ -197,8 +202,8 @@
               ¿Algo que debamos saber? <span class="optional">(opcional)</span>
               <textarea name="notes" rows="3" placeholder="Dudas, sugerencias, acompañantes…"></textarea>
             </label>
-            <button class="button button-dark" type="submit">Confirmar por WhatsApp <span aria-hidden="true">></span></button>
-            <p class="form-note" id="form-note" aria-live="polite">Se abrirá WhatsApp con tu respuesta preparada; no guardamos tus datos en esta web.</p>
+            <button class="button button-dark" type="submit" id="rsvp-submit-button"><span class="rsvp-submit-label">Elige una opción</span> <span aria-hidden="true">></span></button>
+            <p class="form-note" id="form-note" aria-live="polite">Si puedes asistir, continuarás al formulario del menú; al terminar, enviaremos tu respuesta a Silvia y David y una copia a tu correo. Si no puedes asistir, no te preocupes, enviaremos tu respuesta igualmente para tenerlo en cuenta en la lista definitiva de invitados.</p>
           </form>
         </div>
       </section>
