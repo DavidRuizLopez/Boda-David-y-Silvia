@@ -87,16 +87,42 @@ function setupMenuFeedbackForm() {
   const note = document.getElementById("menu-feedback-note");
   if (!form || !note) return;
 
+  const childMenuOptions = [...form.querySelectorAll('input[name="childMenu"]')];
+  const childQuantity = document.getElementById("child-menu-quantity");
+  const childCount = document.getElementById("child-menu-count");
+
+  function updateChildMenuQuantity() {
+    if (!childQuantity || !childCount) return;
+    const wantsChildMenu = childMenuOptions.some((option) => option.checked && option.value === "Sí");
+    childQuantity.hidden = !wantsChildMenu;
+    childCount.disabled = !wantsChildMenu;
+    childCount.required = wantsChildMenu;
+    if (!wantsChildMenu) childCount.value = "1";
+  }
+
+  childMenuOptions.forEach((option) => option.addEventListener("change", updateChildMenuQuantity));
+  updateChildMenuQuantity();
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = new FormData(form);
     const name = String(data.get("name") || "").trim();
+    const firstCourse = String(data.get("firstCourse") || "");
     const dietaryNotes = String(data.get("dietaryNotes") || "").trim();
+    const childMenu = String(data.get("childMenu") || "No");
+    const childCountValue = Number(data.get("childMenuCount") || 0);
+    const childMenuMessage = childMenu === "Sí"
+      ? `Necesito menú infantil para ${childCountValue} ${childCountValue === 1 ? "niño" : "niños"} menores de 12 años.`
+      : "No necesito menú infantil.";
     const message = [
       "¡Hola, David! Te escribo por el menú de la boda de David y Silvia.",
       "",
       `Soy ${name}.`,
-      `Quería comentarte: ${dietaryNotes}`,
+      `Para el primer plato, prefiero ${firstCourse.toLowerCase()}.`,
+      childMenuMessage,
+      dietaryNotes
+        ? `Alergias o intolerancias: ${dietaryNotes}`
+        : "No tengo alergias o intolerancias que indicar.",
     ].join("\n");
 
     window.open(`https://wa.me/34617546178?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
@@ -144,9 +170,39 @@ function setupFloatingBackToTop() {
   window.addEventListener("scroll", updateVisibility, { passive: true });
 }
 
+function setupVenuePlanInteractions() {
+  const controls = [...document.querySelectorAll("[data-plan-space]")];
+  const descriptions = [...document.querySelectorAll(".venue-plan-description")];
+  if (!controls.length || !descriptions.length) return;
+
+  let selectedSpace = null;
+
+  function selectSpace(space) {
+    selectedSpace = selectedSpace === space ? null : space;
+
+    controls.forEach((control) => {
+      const isSelected = control.dataset.planSpace === selectedSpace;
+      control.classList.toggle("is-active", isSelected);
+      control.setAttribute("aria-pressed", String(isSelected));
+      if (control.hasAttribute("aria-expanded")) {
+        control.setAttribute("aria-expanded", String(isSelected));
+      }
+    });
+
+    descriptions.forEach((description) => {
+      description.hidden = description.id !== `plan-description-${selectedSpace}`;
+    });
+  }
+
+  controls.forEach((control) => {
+    control.addEventListener("click", () => selectSpace(control.dataset.planSpace));
+  });
+}
+
 startCountdown();
 setupNavigation();
 setupRsvpForm();
 setupMenuFeedbackForm();
 setupRevealAnimations();
 setupFloatingBackToTop();
+setupVenuePlanInteractions();

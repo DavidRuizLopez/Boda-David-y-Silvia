@@ -45,32 +45,36 @@
           <div class="detail-section-heading reveal">
             <p class="eyebrow">Cuándo y dónde</p>
             <h2 class="display-heading" id="schedule-title">Así viviremos<br />nuestro día</h2>
-            <p>Todos los momentos se celebrarán en Complejo La Cigüeña. Los horarios pueden tener algún pequeño ajuste.</p>
+            <p>El Complejo La Cigüeña acogerá todos los momentos especiales de nuestra celebración. Los horarios pueden tener algún pequeño ajuste.</p>
           </div>
           <div class="detail-schedule">
             <article class="detail-schedule-item reveal">
               <img src="assets/icon1.png" alt="" aria-hidden="true" />
               <p class="timeline-time">13:00</p>
               <h3>Ceremonia</h3>
-              <p>El comienzo de todo, al aire libre en Espacio Playa.</p>
+              <p>El comienzo de todo a orillas del río.</p>
+              <span class="timeline-place">Playa · Embarcadero</span>
             </article>
             <article class="detail-schedule-item reveal">
               <img src="assets/icon2.png" alt="" aria-hidden="true" />
               <p class="timeline-time">14:30</p>
               <h3>Cóctel</h3>
-              <p>Un brindis y aperitivos en el jardín de Finca Olivos.</p>
+              <p>Un brindis y aperitivos al aire libre.</p>
+              <span class="timeline-place">Jardín · Finca Olivos</span>
             </article>
             <article class="detail-schedule-item reveal">
               <img src="assets/icon3.png" alt="" aria-hidden="true" />
               <p class="timeline-time">15:30</p>
               <h3>Banquete</h3>
-              <p>Comeremos juntos en el salón de Finca Olivos.</p>
+              <p>Disfrutaremos juntos alrededor de la mesa.</p>
+              <span class="timeline-place">Salón · Finca Olivos</span>
             </article>
             <article class="detail-schedule-item reveal">
               <img src="assets/icon4.png" alt="" aria-hidden="true" />
               <p class="timeline-time">18:00</p>
               <h3>Fiesta</h3>
               <p>Barra libre, baile y recenas para seguir celebrando.</p>
+              <span class="timeline-place">Salón · Finca Olivos</span>
             </article>
           </div>
         </section>
@@ -79,8 +83,12 @@
           <div class="detail-section-heading reveal">
             <p class="eyebrow">Arganda del Rey · Madrid</p>
             <h2 class="display-heading" id="venue-title">Complejo<br />La Cigüeña</h2>
-            <p>Un paraje natural rodeado de vegetación, junto al río Jarama. La ceremonia, el cóctel, el banquete y la fiesta tendrán lugar dentro del mismo complejo.</p>
-            <a class="button button-dark" href="https://www.google.com/maps/place/Complejo+La+Cig%C3%BCe%C3%B1a,+Ctra.+Puente+de+Arganda+a+Chinch%C3%B3n,+Km+2,+Cam.+de+Pajares+y+del+Porcal,+460,+5,+28500+Arganda+del+Rey,+Madrid/@40.2922019,-3.5133929,16z/" target="_blank" rel="noreferrer">Abrir indicaciones en Google Maps <span aria-hidden="true">></span></a>
+            <p>
+              Enclavado en un entorno natural a orillas del río Jarama, este oasis nos espera para celebrar nuestro
+              día junto a todos vosotros. Un rincón donde la calma y la belleza del entorno se unen para hacer de este día
+              algo aún más especial.
+              La ceremonia, el cóctel, el banquete y la fiesta tendrán lugar dentro del mismo complejo.</p>
+            <a class="button button-dark" href="https://www.google.com/maps/place/Complejo+La+Cig%C3%BCe%C3%B1a,+Ctra.+Puente+de+Arganda+a+Chinch%C3%B3n,+Km+2,+Cam.+de+Pajares+y+del+Porcal,+460,+5,+28500+Arganda+del+Rey,+Madrid/@40.2922019,-3.5133929,16z/" target="_blank" rel="noreferrer">Cómo llegar <span aria-hidden="true">></span></a>
           </div>
           <div class="detail-map reveal">
             <iframe
@@ -93,25 +101,55 @@
           </div>
         </section>
 
-        <section class="detail-section" aria-labelledby="spaces-title">
+        <section class="detail-section venue-plan-section" aria-labelledby="spaces-title">
           <div class="detail-section-heading reveal">
             <p class="eyebrow">Un mismo recinto</p>
             <h2 class="display-heading" id="spaces-title">Cada momento,<br />su espacio</h2>
+            <p class="venue-plan-instruction">Pulsa en la leyenda para ver su descripción.</p>
           </div>
-          <div class="detail-info-grid">
-            <article class="detail-info-card reveal"><span>01</span><h3>Espacio Playa</h3><p>La ceremonia será al aire libre, junto al agua.</p></article>
-            <article class="detail-info-card reveal"><span>02</span><h3>Jardín · Finca Olivos</h3><p>En el jardín disfrutaremos del cóctel y los aperitivos.</p></article>
-            <article class="detail-info-card reveal"><span>03</span><h3>Salón · Finca Olivos</h3><p>El banquete se servirá en el salón interior.</p></article>
+          <div class="venue-plan-legend" aria-label="Leyenda del plano">
+            <button class="venue-plan-legend-item reveal" type="button" data-plan-space="beach" aria-controls="plan-description-beach" aria-expanded="false">
+              <span class="venue-plan-swatch venue-plan-swatch--beach" aria-hidden="true"></span>
+              <span class="venue-plan-legend-copy"><span class="venue-plan-legend-title">Espacio Playa</span><span class="venue-plan-description" id="plan-description-beach" aria-live="polite" hidden>Celebraremos la ceremonia en un precioso embarcadero junto al río.</span></span>
+            </button>
+            <button class="venue-plan-legend-item reveal" type="button" data-plan-space="finca" aria-controls="plan-description-finca" aria-expanded="false">
+              <span class="venue-plan-swatch venue-plan-swatch--finca" aria-hidden="true"></span>
+              <span class="venue-plan-legend-copy"><span class="venue-plan-legend-title">Finca Olivos</span><span class="venue-plan-description" id="plan-description-finca" aria-live="polite" hidden>Disfrutaremos del cóctel en el jardín y del banquete y la fiesta en el salón.</span></span>
+            </button>
+            <button class="venue-plan-legend-item reveal" type="button" data-plan-space="bungalows" aria-controls="plan-description-bungalows" aria-expanded="false">
+              <span class="venue-plan-swatch venue-plan-swatch--bungalows" aria-hidden="true"></span>
+              <span class="venue-plan-legend-copy"><span class="venue-plan-legend-title">Bungalows</span><span class="venue-plan-description" id="plan-description-bungalows" aria-live="polite" hidden>Preciosas habitaciones completas donde alojarse dentro del recinto.</span></span>
+            </button>
+            <button class="venue-plan-legend-item reveal" type="button" data-plan-space="parking" aria-controls="plan-description-parking" aria-expanded="false">
+              <span class="venue-plan-swatch venue-plan-swatch--parking" aria-hidden="true"></span>
+              <span class="venue-plan-legend-copy"><span class="venue-plan-legend-title">Aparcamiento</span><span class="venue-plan-description" id="plan-description-parking" aria-live="polite" hidden>Aparcamiento amplio en la entrada al recinto.</span></span>
+            </button>
+            <button class="venue-plan-legend-item reveal" type="button" data-plan-space="reception" aria-controls="plan-description-reception" aria-expanded="false">
+              <span class="venue-plan-swatch venue-plan-swatch--reception" aria-hidden="true"></span>
+              <span class="venue-plan-legend-copy"><span class="venue-plan-legend-title">Recepción</span><span class="venue-plan-description" id="plan-description-reception" aria-live="polite" hidden>Punto de recepción del complejo.</span></span>
+            </button>
+            <button class="venue-plan-legend-item reveal" type="button" data-plan-space="restaurant" aria-controls="plan-description-restaurant" aria-expanded="false">
+              <span class="venue-plan-swatch venue-plan-swatch--restaurant" aria-hidden="true"></span>
+              <span class="venue-plan-legend-copy"><span class="venue-plan-legend-title">Restaurante</span><span class="venue-plan-description" id="plan-description-restaurant" aria-live="polite" hidden>Restaurante para los invitados alojados.</span></span>
+            </button>
+            <button class="venue-plan-legend-item reveal" type="button" data-plan-space="gazebo" aria-controls="plan-description-gazebo" aria-expanded="false">
+              <span class="venue-plan-swatch venue-plan-swatch--gazebo" aria-hidden="true"></span>
+              <span class="venue-plan-legend-copy"><span class="venue-plan-legend-title">Templete</span><span class="venue-plan-description" id="plan-description-gazebo" aria-live="polite" hidden>Nuestro "plan B" para la ceremonia por si el tiempo no acompaña.</span></span>
+            </button>
           </div>
-        </section>
-
-        <section class="detail-section" aria-labelledby="plan-title">
-          <div class="plan-pending reveal">
-            <p class="eyebrow">Plano del recinto</p>
-            <h2 class="display-heading" id="plan-title">En preparación</h2>
-            <p>Añadiremos aquí el plano de los espacios cuando nos lo facilite el recinto. Mientras tanto, puedes consultar la ubicación en el mapa.</p>
-            <a class="text-link" href="https://www.google.com/maps/place/Complejo+La+Cig%C3%BCe%C3%B1a,+Ctra.+Puente+de+Arganda+a+Chinch%C3%B3n,+Km+2,+Cam.+de+Pajares+y+del+Porcal,+460,+5,+28500+Arganda+del+Rey,+Madrid/@40.2922019,-3.5133929,16z/" target="_blank" rel="noreferrer">Ver ubicación <span aria-hidden="true">></span></a>
-          </div>
+          <figure class="venue-plan-figure reveal">
+            <div class="venue-plan-map">
+              <img src="assets/plano1.png" alt="Plano ilustrado de Complejo La Cigüeña, con lago, playa, jardines, salón y accesos" />
+              <button class="venue-plan-marker venue-plan-marker--beach" type="button" data-plan-space="beach" aria-label="Destacar Espacio Playa" aria-controls="plan-description-beach" aria-expanded="false" aria-pressed="false">1</button>
+              <button class="venue-plan-marker venue-plan-marker--finca" type="button" data-plan-space="finca" aria-label="Destacar Finca Olivos" aria-controls="plan-description-finca" aria-expanded="false" aria-pressed="false">2</button>
+              <button class="venue-plan-marker venue-plan-marker--bungalows" type="button" data-plan-space="bungalows" aria-label="Destacar Bungalows" aria-controls="plan-description-bungalows" aria-expanded="false" aria-pressed="false">3</button>
+              <button class="venue-plan-marker venue-plan-marker--parking" type="button" data-plan-space="parking" aria-label="Destacar Aparcamiento" aria-controls="plan-description-parking" aria-expanded="false" aria-pressed="false">4</button>
+              <button class="venue-plan-marker venue-plan-marker--reception" type="button" data-plan-space="reception" aria-label="Destacar Recepción" aria-controls="plan-description-reception" aria-expanded="false" aria-pressed="false">5</button>
+              <button class="venue-plan-marker venue-plan-marker--restaurant" type="button" data-plan-space="restaurant" aria-label="Destacar Restaurante" aria-controls="plan-description-restaurant" aria-expanded="false" aria-pressed="false">6</button>
+              <button class="venue-plan-marker venue-plan-marker--gazebo" type="button" data-plan-space="gazebo" aria-label="Destacar Templete" aria-controls="plan-description-gazebo" aria-expanded="false" aria-pressed="false">7</button>
+            </div>
+            <figcaption>Plano orientativo del recinto. Los marcadores corresponden a la leyenda.</figcaption>
+          </figure>
         </section>
       </div>
     </main>
@@ -119,7 +157,7 @@
     <footer class="site-footer">
       <a class="wordmark couple-lockup couple-lockup--dark" href="index.html#inicio">D <span class="couple-separator">&</span> S</a>
       <p>13 · 11 · 2027 <span>—</span> Complejo La Cigüeña</p>
-      <a href="index.html" class="back-to-top">Volver a la invitación ↑</a>
+      <a href="#contenido" class="back-to-top">Volver arriba ↑</a>
     </footer>
     <a class="floating-back-to-top" href="#contenido" aria-label="Volver arriba" title="Volver arriba">
       <span aria-hidden="true">↑</span>
